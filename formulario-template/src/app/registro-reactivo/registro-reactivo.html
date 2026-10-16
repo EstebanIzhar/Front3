@@ -1,0 +1,120 @@
+
+<div class="contenedor">
+  <h1>Registro de usuario</h1>
+  <p class="descripcion">
+    Formulario con validaciones Reactive Forms
+  </p>
+
+  <form [formGroup]="registroForm" (ngSubmit)="registrar()">
+
+    <!-- Nombre -->
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <input
+        id="nombre"
+        type="text"
+        formControlName="nombre"
+        placeholder="Ingresa tu nombre"
+        [class.valido]="registroForm.controls.nombre.valid && registroForm.controls.nombre.touched"
+        [class.invalido]="registroForm.controls.nombre.invalid && registroForm.controls.nombre.touched"
+      />
+
+      @if (registroForm.controls.nombre.touched && registroForm.controls.nombre.hasError('required')) {
+        <p class="error">El nombre es obligatorio.</p>
+      }
+    </div>
+
+    <!-- Apellidos -->
+    <div class="campo">
+      <label for="apellidos">Apellidos</label>
+      <input
+        id="apellidos"
+        type="text"
+        formControlName="apellidos"
+        placeholder="Ingresa tus apellidos"
+        [class.valido]="registroForm.controls.apellidos.valid && registroForm.controls.apellidos.touched"
+        [class.invalido]="registroForm.controls.apellidos.invalid && registroForm.controls.apellidos.touched"
+      />
+
+      @if (registroForm.controls.apellidos.touched && registroForm.controls.apellidos.hasError('required')) {
+        <p class="error">Los apellidos son obligatorios.</p>
+      }
+    </div>
+
+    <!-- Correo -->
+    <div class="campo">
+      <label for="correo">Correo electrónico</label>
+      <input
+        id="correo"
+        type="email"
+        formControlName="correo"
+        placeholder="ejemplo@correo.com"
+        [class.valido]="registroForm.controls.correo.valid && registroForm.controls.correo.touched"
+        [class.invalido]="registroForm.controls.correo.invalid && registroForm.controls.correo.touched"
+      />
+
+      @if (registroForm.controls.correo.touched && registroForm.controls.correo.hasError('required')) {
+        <p class="error">El correo es obligatorio.</p>
+      }
+
+      @if (registroForm.controls.correo.touched && registroForm.controls.correo.hasError('email')) {
+        <p class="error">Ingresa un correo válido.</p>
+      }
+    </div>
+
+    <!-- Teléfono -->
+    <div class="campo">
+      <label for="telefono">Teléfono</label>
+      <input
+        id="telefono"
+        type="tel"
+        formControlName="telefono"
+        placeholder="Ingresa tu teléfono"
+        [class.valido]="registroForm.controls.telefono.valid && registroForm.controls.telefono.touched"
+        [class.invalido]="registroForm.controls.telefono.invalid && registroForm.controls.telefono.touched"
+      />
+
+      @if (registroForm.controls.telefono.touched && registroForm.controls.telefono.hasError('required')) {
+        <p class="error">El teléfono es obligatorio.</p>
+      }
+    </div>
+
+    <!-- Contraseña -->
+    <div class="campo">
+      <label for="password">Contraseña</label>
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        placeholder="Mínimo 6 caracteres"
+        [class.valido]="registroForm.controls.password.valid && registroForm.controls.password.touched"
+        [class.invalido]="registroForm.controls.password.invalid && registroForm.controls.password.touched"
+      />
+
+      @if (registroForm.controls.password.touched && registroForm.controls.password.hasError('required')) {
+        <p class="error">La contraseña es obligatoria.</p>
+      }
+
+      @if (registroForm.controls.password.touched && registroForm.controls.password.hasError('minlength')) {
+        <p class="error">La contraseña debe tener al menos 6 caracteres.</p>
+      }
+    </div>
+
+    <button type="submit" [disabled]="registroForm.invalid">
+      Registrar
+    </button>
+
+  </form>
+
+  <!-- Resultado del registro -->
+  @if (datosRegistrados) {
+    <div class="resultado">
+      <h2>Registro completado</h2>
+      <p><strong>Nombre:</strong> {{ datosRegistrados.nombre }}</p>
+      <p><strong>Apellidos:</strong> {{ datosRegistrados.apellidos }}</p>
+      <p><strong>Correo:</strong> {{ datosRegistrados.correo }}</p>
+      <p><strong>Teléfono:</strong> {{ datosRegistrados.telefono }}</p>
+      <p><strong>Contraseña:</strong> *****</p>
+    </div>
+  }
+</div>

@@ -1,141 +1,227 @@
+
 <div class="contenedor">
+  <h1>Registro de usuario</h1>
+  <p class="descripcion">
+    Completa los datos para registrar tu cuenta.
+  </p>
 
-  <div class="formulario">
+  <form #registroForm="ngForm" (ngSubmit)="registrar()">
 
-    <h1>Registro</h1>
+    <!-- Nombre -->
+    <div class="campo">
+      <label for="nombre">Nombre completo</label>
 
-    <form #registroForm="ngForm" (ngSubmit)="registrar()">
+      <input
+        type="text"
+        id="nombre"
+        name="nombre"
+        [(ngModel)]="nombre"
+        #nombreCtrl="ngModel"
+        required
+        minlength="3"
+        placeholder="Ingresa tu nombre"
+        [class.valido]="nombreCtrl.valid && nombreCtrl.touched"
+        [class.invalido]="nombreCtrl.invalid && nombreCtrl.touched"
+      />
 
-      <div class="campo">
-        <label for="nombre">Nombre completo</label>
+      @if (nombreCtrl.invalid && nombreCtrl.touched) {
+        <div class="mensaje-error">
+          @if (nombreCtrl.errors?.['required']) {
+            <p>El nombre es obligatorio.</p>
+          }
+          @if (nombreCtrl.errors?.['minlength']) {
+            <p>El nombre debe tener al menos 3 caracteres.</p>
+          }
+        </div>
+      }
 
-        <input
-          type="text"
-          id="nombre"
-          name="nombre"
-          [(ngModel)]="usuario.nombre"
-          required
-          placeholder="Ingresa tu nombre completo"
-        >
-      </div>
-
-      <div class="campo">
-        <label for="correo">Correo electrónico</label>
-
-        <input
-          type="email"
-          id="correo"
-          name="correo"
-          [(ngModel)]="usuario.correo"
-          required
-          placeholder="ejemplo@correo.com"
-        >
-      </div>
-
-      <div class="campo">
-        <label for="telefono">Teléfono</label>
-
-        <input
-          type="tel"
-          id="telefono"
-          name="telefono"
-          [(ngModel)]="usuario.telefono"
-          required
-          placeholder="Ingresa tu teléfono"
-        >
-      </div>
-
-      <div class="campo">
-        <label for="edad">Edad</label>
-
-        <input
-          type="number"
-          id="edad"
-          name="edad"
-          [(ngModel)]="usuario.edad"
-          required
-          min="1"
-          max="120"
-          placeholder="Ingresa tu edad"
-        >
-      </div>
-
-      <div class="campo">
-        <label for="password">Contraseña</label>
-
-        <input
-          type="password"
-          id="password"
-          name="password"
-          [(ngModel)]="usuario.password"
-          required
-          placeholder="Ingresa tu contraseña"
-        >
-      </div>
-
-      <div class="campo">
-        <label for="confirmarPassword">Confirmar contraseña</label>
-
-        <input
-          type="password"
-          id="confirmarPassword"
-          name="confirmarPassword"
-          [(ngModel)]="usuario.confirmarPassword"
-          required
-          placeholder="Confirma tu contraseña"
-        >
-      </div>
-
-      <button
-        type="submit"
-        [disabled]="registroForm.invalid"
-      >
-        Registrar
-      </button>
-
-    </form>
-
-  </div>
-
-
-  @if (enviado) {
-
-    <div class="resultado">
-
-      <h2>Información registrada</h2>
-
-      <p>
-        <strong>Nombre:</strong>
-        {{ usuario.nombre }}
-      </p>
-
-      <p>
-        <strong>Correo:</strong>
-        {{ usuario.correo }}
-      </p>
-
-      <p>
-        <strong>Teléfono:</strong>
-        {{ usuario.telefono }}
-      </p>
-
-      <p>
-        <strong>Edad:</strong>
-        {{ usuario.edad }}
-      </p>
-
-      <p>
-        <strong>Contraseña:</strong>
-        {{ usuario.password }}
-      </p>
-
-      <p>
-        <strong>Confirmación:</strong>
-        {{ usuario.confirmarPassword }}
-      </p>
-
+      @if (nombreCtrl.valid && nombreCtrl.touched) {
+        <p class="mensaje-valido">Nombre válido.</p>
+      }
     </div>
 
+    <!-- Correo -->
+    <div class="campo">
+      <label for="correo">Correo electrónico</label>
+
+      <input
+        type="email"
+        id="correo"
+        name="correo"
+        [(ngModel)]="correo"
+        #correoCtrl="ngModel"
+        required
+        email
+        placeholder="ejemplo@correo.com"
+        [class.valido]="correoCtrl.valid && correoCtrl.touched"
+        [class.invalido]="correoCtrl.invalid && correoCtrl.touched"
+      />
+
+      @if (correoCtrl.invalid && correoCtrl.touched) {
+        <div class="mensaje-error">
+          @if (correoCtrl.errors?.['required']) {
+            <p>El correo es obligatorio.</p>
+          }
+          @if (correoCtrl.errors?.['email']) {
+            <p>Ingresa un correo válido.</p>
+          }
+        </div>
+      }
+
+      @if (correoCtrl.valid && correoCtrl.touched) {
+        <p class="mensaje-valido">Correo válido.</p>
+      }
+    </div>
+
+    <!-- Teléfono -->
+    <div class="campo">
+      <label for="telefono">Teléfono</label>
+
+      <input
+        type="tel"
+        id="telefono"
+        name="telefono"
+        [(ngModel)]="telefono"
+        #telefonoCtrl="ngModel"
+        required
+        placeholder="Ingresa tu teléfono"
+        [class.valido]="telefonoCtrl.valid && telefonoCtrl.touched"
+        [class.invalido]="telefonoCtrl.invalid && telefonoCtrl.touched"
+      />
+
+      @if (telefonoCtrl.invalid && telefonoCtrl.touched) {
+        <div class="mensaje-error">
+          @if (telefonoCtrl.errors?.['required']) {
+            <p>El teléfono es obligatorio.</p>
+          }
+        </div>
+      }
+
+      @if (telefonoCtrl.valid && telefonoCtrl.touched) {
+        <p class="mensaje-valido">Teléfono válido.</p>
+      }
+    </div>
+
+    <!-- Edad -->
+    <div class="campo">
+      <label for="edad">Edad</label>
+
+      <input
+        type="number"
+        id="edad"
+        name="edad"
+        [(ngModel)]="edad"
+        #edadCtrl="ngModel"
+        required
+        min="18"
+        placeholder="Ingresa tu edad"
+        [class.valido]="edadCtrl.valid && edadCtrl.touched"
+        [class.invalido]="edadCtrl.invalid && edadCtrl.touched"
+      />
+
+      @if (edadCtrl.invalid && edadCtrl.touched) {
+        <div class="mensaje-error">
+          @if (edadCtrl.errors?.['required']) {
+            <p>La edad es obligatoria.</p>
+          }
+          @if (edadCtrl.errors?.['min']) {
+            <p>Debes tener al menos 18 años.</p>
+          }
+        </div>
+      }
+
+      @if (edadCtrl.valid && edadCtrl.touched) {
+        <p class="mensaje-valido">Edad válida.</p>
+      }
+    </div>
+
+    <!-- Contraseña -->
+    <div class="campo">
+      <label for="password">Contraseña</label>
+
+      <input
+        type="password"
+        id="password"
+        name="password"
+        [(ngModel)]="password"
+        #passwordCtrl="ngModel"
+        required
+        minlength="6"
+        placeholder="Mínimo 6 caracteres"
+        [class.valido]="passwordCtrl.valid && passwordCtrl.touched"
+        [class.invalido]="passwordCtrl.invalid && passwordCtrl.touched"
+      />
+
+      @if (passwordCtrl.invalid && passwordCtrl.touched) {
+        <div class="mensaje-error">
+          @if (passwordCtrl.errors?.['required']) {
+            <p>La contraseña es obligatoria.</p>
+          }
+          @if (passwordCtrl.errors?.['minlength']) {
+            <p>La contraseña debe tener al menos 6 caracteres.</p>
+          }
+        </div>
+      }
+
+      @if (passwordCtrl.valid && passwordCtrl.touched) {
+        <p class="mensaje-valido">Contraseña válida.</p>
+      }
+    </div>
+
+    <!-- Confirmación de contraseña -->
+    <div class="campo">
+      <label for="confirmarPassword">Confirmar contraseña</label>
+
+      <input
+        type="password"
+        id="confirmarPassword"
+        name="confirmarPassword"
+        [(ngModel)]="confirmarPassword"
+        #confirmarCtrl="ngModel"
+        required
+        placeholder="Repite tu contraseña"
+        [class.valido]="confirmarCtrl.valid && confirmarCtrl.touched && confirmarPassword === password"
+        [class.invalido]="confirmarCtrl.touched && (confirmarCtrl.invalid || confirmarPassword !== password)"
+      />
+
+      @if (confirmarCtrl.touched && confirmarCtrl.invalid) {
+        <div class="mensaje-error">
+          <p>La confirmación de contraseña es obligatoria.</p>
+        </div>
+      }
+
+      @if (confirmarCtrl.touched && confirmarCtrl.valid && confirmarPassword !== password) {
+        <div class="mensaje-error">
+          <p>Las contraseñas no coinciden.</p>
+        </div>
+      }
+
+      @if (confirmarCtrl.touched && confirmarCtrl.valid && confirmarPassword === password) {
+        <p class="mensaje-valido">Las contraseñas coinciden.</p>
+      }
+    </div>
+
+    <!-- Botón de registro -->
+    <button
+      type="submit"
+      [disabled]="registroForm.invalid || confirmarPassword !== password"
+    >
+      Registrar
+    </button>
+
+  </form>
+
+  <!-- Datos registrados -->
+  @if (enviado && registroForm.valid && confirmarPassword === password) {
+    <div class="resultado">
+      <h2>Registro completado</h2>
+      <p><strong>Nombre:</strong> {{ nombre }}</p>
+      <p><strong>Correo:</strong> {{ correo }}</p>
+      <p><strong>Teléfono:</strong> {{ telefono }}</p>
+      <p><strong>Edad:</strong> {{ edad }}</p>
+      <p><strong>Contraseña:</strong> *****</p>
+      <p><strong>Confirmación:</strong> *****</p>
+    </div>
   }
 
 </div>

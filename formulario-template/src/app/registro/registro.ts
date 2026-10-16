@@ -1,3 +1,4 @@
+
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
@@ -9,19 +10,16 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './registro.css'
 })
 export class Registro {
-
-  usuario = {
-    nombre: '',
-    correo: '',
-    telefono: '',
-    edad: null,
-    password: '',
-    confirmarPassword: ''
-  };
+  nombre = '';
+  correo = '';
+  telefono = '';
+  edad: number | null = null;
+  password = '';
+  confirmarPassword = '';
 
   enviado = false;
 
-  registrar() {
+  registrar(): void {
     this.enviado = true;
   }
 }
