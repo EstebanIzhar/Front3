@@ -1,0 +1,25 @@
+{
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "MacnBook Pro",
+      "categoria": "Tecnología",
+      "precio": 175000,
+      "stock": 10
+    },
+    {
+      "id": 2,
+      "nombre": "Mouse Logitech",
+      "categoria": "Accesorios",
+      "precio": 450,
+      "stock": 25
+    },
+    {
+      "id": 3,
+      "nombre": "Teclado Roccat",
+      "categoria": "Accesorios",
+      "precio": 1200,
+      "stock": 15
+    }
+  ]
+}
