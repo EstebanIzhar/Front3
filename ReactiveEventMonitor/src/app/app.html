@@ -1,0 +1,328 @@
+
+<div class="app-layout">
+
+  <!-- BARRA LATERAL -->
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <div class="brand-icon">R</div>
+      <div class="brand-info">
+        <h2>Reactive<span>Monitor</span></h2>
+        <small>EVENT MANAGEMENT</small>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <span class="sidebar-label">PRINCIPAL</span>
+
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-item active">
+          <span class="nav-icon">▦</span>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="#estadisticas" class="nav-item">
+          <span class="nav-icon">◫</span>
+          <span>Estadísticas</span>
+        </a>
+
+        <a href="#eventos" class="nav-item">
+          <span class="nav-icon">≡</span>
+          <span>Historial de eventos</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-section">
+      <span class="sidebar-label">SISTEMA</span>
+
+      <nav class="sidebar-nav">
+        <a href="#monitoreo" class="nav-item">
+          <span class="nav-icon">◉</span>
+          <span>Monitoreo</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+
+      <div class="sidebar-status">
+        <span
+          class="status-dot"
+          [class.status-dot-active]="monitoreoActivo">
+        </span>
+
+        <div>
+          <strong>
+            {{ monitoreoActivo ? 'Sistema activo' : 'Sistema detenido' }}
+          </strong>
+          <small>Estado del servicio</small>
+        </div>
+      </div>
+
+      <div class="sidebar-version">
+        <span>ReactiveEventMonitor</span>
+        <span>v1.0.0</span>
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-content" id="dashboard">
+
+    <!-- ENCABEZADO -->
+    <header class="topbar">
+
+      <div class="topbar-left">
+        <div>
+          <span class="breadcrumb">SISTEMA / DASHBOARD</span>
+          <h1>Dashboard</h1>
+          <p>Monitoreo de eventos en tiempo real.</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+
+        <div
+          class="monitor-badge"
+          [class.badge-active]="monitoreoActivo">
+
+          <span class="badge-indicator"></span>
+
+          {{ monitoreoActivo ? 'Monitoreo activo' : 'Monitoreo detenido' }}
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- ESTADÍSTICAS -->
+    <section class="stats-grid" id="estadisticas">
+
+      <article class="stat-card main-stat">
+
+        <div class="stat-header">
+          <span>CONTADOR ACTUAL</span>
+          <div class="stat-icon">#</div>
+        </div>
+
+        <div class="stat-value">
+          {{ contador.toString().padStart(3, '0') }}
+        </div>
+
+        <div class="stat-description">
+          <span class="stat-dot"></span>
+          Valores emitidos por RxJS
+        </div>
+
+      </article>
+
+      <article class="stat-card">
+
+        <div class="stat-header">
+          <span>EVENTOS REGISTRADOS</span>
+          <div class="stat-icon">↗</div>
+        </div>
+
+        <div class="stat-value">
+          {{ eventos.length }}
+          <span class="stat-unit">/ 10</span>
+        </div>
+
+        <div class="stat-description">
+          Eventos almacenados en historial
+        </div>
+
+      </article>
+
+      <article class="stat-card">
+
+        <div class="stat-header">
+          <span>INTERVALO DE EMISIÓN</span>
+          <div class="stat-icon">◷</div>
+        </div>
+
+        <div class="stat-value">
+          1<span class="stat-unit">seg.</span>
+        </div>
+
+        <div class="stat-description">
+          Frecuencia de generación de eventos
+        </div>
+
+      </article>
+
+    </section>
+
+    <!-- PANEL DE MONITOREO -->
+    <section class="content-card monitoring-card" id="monitoreo">
+
+      <div class="section-header">
+
+        <div>
+          <span class="section-label">CONTROL DEL SISTEMA</span>
+          <h2>Administrar monitoreo</h2>
+          <p>Controla la generación de eventos del observable.</p>
+        </div>
+
+        <div class="monitor-status">
+
+          <span
+            class="status-dot"
+            [class.status-dot-active]="monitoreoActivo">
+          </span>
+
+          {{ monitoreoActivo ? 'En ejecución' : 'En espera' }}
+
+        </div>
+
+      </div>
+
+      <div class="monitor-controls">
+
+        <div class="control-description">
+          <strong>Generador de eventos</strong>
+          <span>
+            {{ monitoreoActivo
+              ? 'El sistema está generando nuevos eventos.'
+              : 'El sistema está esperando una instrucción.' }}
+          </span>
+        </div>
+
+        <div class="control-buttons">
+
+          <button
+            class="btn btn-start"
+            (click)="iniciarMonitoreo()"
+            [disabled]="monitoreoActivo">
+
+            <span>▶</span>
+            Iniciar
+
+          </button>
+
+          <button
+            class="btn btn-stop"
+            (click)="detenerMonitoreo()"
+            [disabled]="!monitoreoActivo">
+
+            <span>■</span>
+            Detener
+
+          </button>
+
+          <button
+            class="btn btn-reset"
+            (click)="reiniciarMonitoreo()">
+
+            <span>↻</span>
+            Reiniciar
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- HISTORIAL -->
+    <section class="content-card history-card" id="eventos">
+
+      <div class="section-header">
+
+        <div>
+          <span class="section-label">REGISTRO DE ACTIVIDAD</span>
+          <h2>Historial de eventos</h2>
+          <p>Visualización de los últimos eventos recibidos.</p>
+        </div>
+
+        <div class="history-counter">
+          {{ eventos.length }} / 10
+        </div>
+
+      </div>
+
+      <div class="history-table">
+
+        <div class="table-header">
+          <span>EVENTO</span>
+          <span>HORA DE REGISTRO</span>
+          <span>VALOR</span>
+          <span>ESTADO</span>
+        </div>
+
+        <div class="table-body">
+
+          @if (eventos.length === 0) {
+
+            <div class="empty-state">
+
+              <div class="empty-icon">◷</div>
+
+              <h3>Sin eventos registrados</h3>
+
+              <p>
+                Inicia el monitoreo para comenzar a recibir información.
+              </p>
+
+            </div>
+
+          } @else {
+
+            @for (evento of eventos; track evento.id) {
+
+              <div class="event-row">
+
+                <div class="event-name">
+                  <div class="event-number">#</div>
+                  <strong>Evento #{{ evento.id }}</strong>
+                </div>
+
+                <span class="event-time">
+                  {{ evento.fecha }}
+                </span>
+
+                <strong class="event-value">
+                  {{ evento.valor }}
+                </strong>
+
+                <div class="event-status">
+                  <span></span>
+                  Registrado
+                </div>
+
+              </div>
+
+            }
+
+          }
+
+        </div>
+
+      </div>
+
+      <div class="history-footer">
+        <span>Mostrando máximo 10 eventos recientes</span>
+        <span>Actualización automática</span>
+      </div>
+
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="main-footer">
+
+      <span>ReactiveEventMonitor © 2026</span>
+
+      <span>
+        Desarrollado con Angular y RxJS
+      </span>
+
+    </footer>
+
+  </main>
+
+</div>
