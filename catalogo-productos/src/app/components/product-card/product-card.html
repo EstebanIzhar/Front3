@@ -1,0 +1,20 @@
+
+<article class="producto">
+  <h3>{{ producto().nombre }}</h3>
+
+  <p>{{ producto().descripcion }}</p>
+
+  <p class="precio">
+    {{ producto().precio | currency:'MXN':'symbol':'1.2-2' }}
+  </p>
+
+  <p>
+    Estado:
+    {{ producto().disponible ? 'Disponible' : 'Agotado' }}
+  </p>
+
+  <button type="button" (click)="mostrarDetalle()">
+    Ver detalle
+  </button>
+</article>
+

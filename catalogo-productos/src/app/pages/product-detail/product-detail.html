@@ -1,0 +1,26 @@
+
+<section class="detalle">
+  <a routerLink="/">Volver al catálogo</a>
+
+  @if (cargando) {
+    <p role="status">Cargando detalle...</p>
+  } @else if (error) {
+    <p role="alert">{{ error }}</p>
+  } @else if (producto) {
+    <h1>{{ producto.nombre }}</h1>
+
+    <p>{{ producto.descripcion }}</p>
+
+    <p>
+      Precio:
+      {{ producto.precio | currency:'MXN':'symbol':'1.2-2' }}
+    </p>
+
+    <p>Categoría: {{ producto.categoria }}</p>
+
+    <p>
+      Disponibilidad:
+      {{ producto.disponible ? 'Disponible' : 'Agotado' }}
+    </p>
+  }
+</section>

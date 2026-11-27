@@ -1,0 +1,73 @@
+
+<section class="contenedor">
+  <h1>Catálogo de productos</h1>
+
+  @if (cargando) {
+    <p role="status">Cargando productos...</p>
+  } @else if (error) {
+    <p role="alert">{{ error }}</p>
+
+    <button type="button" (click)="cargarProductos()">
+      Intentar nuevamente
+    </button>
+  } @else if (productos.length === 0) {
+    <p>No hay productos disponibles.</p>
+  } @else {
+    <div class="lista-productos">
+      @for (producto of productos; track producto.id) {
+        <app-product-card
+          [producto]="producto"
+          (verDetalle)="verDetalle($event)"
+        />
+      }
+    </div>
+  }
+
+  <h2>Registrar producto</h2>
+
+  <form [formGroup]="formulario" (ngSubmit)="agregarProducto()">
+    <label for="nombre">Nombre:</label>
+    <input id="nombre" type="text" formControlName="nombre">
+
+    @if (formulario.controls.nombre.touched &&
+         formulario.controls.nombre.invalid) {
+      <p class="error">El nombre es obligatorio.</p>
+    }
+
+    <label for="descripcion">Descripción:</label>
+    <textarea id="descripcion" formControlName="descripcion"></textarea>
+
+    @if (formulario.controls.descripcion.touched &&
+         formulario.controls.descripcion.invalid) {
+      <p class="error">La descripción es obligatoria.</p>
+    }
+
+    <label for="precio">Precio:</label>
+    <input id="precio" type="number" min="0.01" formControlName="precio">
+
+    @if (formulario.controls.precio.touched &&
+         formulario.controls.precio.invalid) {
+      <p class="error">Ingresa un precio mayor que cero.</p>
+    }
+
+    <label for="categoria">Categoría:</label>
+    <input id="categoria" type="text" formControlName="categoria">
+
+    @if (formulario.controls.categoria.touched &&
+         formulario.controls.categoria.invalid) {
+      <p class="error">La categoría es obligatoria.</p>
+    }
+
+    <label class="disponibilidad">
+      <input type="checkbox" formControlName="disponible">
+      Producto disponible
+    </label>
+
+    <button type="submit">Registrar producto</button>
+  </form>
+
+  @if (mensaje) {
+    <p role="status">{{ mensaje }}</p>
+  }
+</section>
+

@@ -1,0 +1,53 @@
+
+.contenedor {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 25px;
+}
+
+.lista-productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 500px;
+  margin-top: 20px;
+}
+
+input,
+textarea {
+  padding: 10px;
+  border: 1px solid #aaaaaa;
+  border-radius: 4px;
+}
+
+button {
+  width: fit-content;
+  padding: 10px 16px;
+  color: #ffffff;
+  background-color: #333333;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.error {
+  color: #555555;
+  font-size: 14px;
+}
+
+.disponibilidad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.disponibilidad input {
+  width: auto;
+}
+

@@ -1,0 +1,28 @@
+
+.producto {
+  padding: 20px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  background-color: #ffffff;
+}
+
+.producto h3 {
+  margin-top: 0;
+}
+
+.precio {
+  font-weight: bold;
+}
+
+button {
+  padding: 10px 15px;
+  background-color: #333333;
+  color: #ffffff;
+  border: 1px solid #333333;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #555555;
+}
+
