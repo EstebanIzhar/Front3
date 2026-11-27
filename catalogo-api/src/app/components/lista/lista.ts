@@ -1,6 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core';
 
-import { ApiService } from '../../services/api.service';
+import { ApiService } from '../../services/api';
 import { Personaje } from '../../interfaces/personaje.interface';
 import { Tarjeta } from '../tarjeta/tarjeta';
 

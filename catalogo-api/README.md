@@ -1,59 +1,44 @@
-# CatalogoApi
+# Catálogo API
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
+Proyecto Angular que consume una API pública mediante HttpClient.
 
-## Development server
+## API utilizada
 
-To start a local development server, run:
+Rick and Morty API.
 
-```bash
-ng serve
-```
+https://rickandmortyapi.com/
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Endpoints utilizados
 
-## Code scaffolding
+### Obtener todos los personajes
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+https://rickandmortyapi.com/api/character
 
-```bash
-ng generate component component-name
-```
+Se utiliza para obtener la lista de personajes.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Campos utilizados:
 
-```bash
-ng generate --help
-```
+- id
+- name
+- status
+- species
+- image
 
-## Building
+### Obtener un personaje por ID
 
-To build the project run:
+https://rickandmortyapi.com/api/character/1
 
-```bash
-ng build
-```
+Se utiliza para consultar un personaje específico.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Tecnologías
 
-## Running unit tests
+- Angular
+- TypeScript
+- HttpClient
+- RxJS
+- Rick and Morty API
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+## Instalación
 
 ```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+npm install
