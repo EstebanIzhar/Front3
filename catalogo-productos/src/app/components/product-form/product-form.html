@@ -1,0 +1,151 @@
+
+<section class="formulario-producto">
+
+  <div class="formulario-titulo">
+    <div>
+      <span class="etiqueta">CATÁLOGO</span>
+
+      <h2>
+        {{ producto() ? 'Editar producto' : 'Registrar producto' }}
+      </h2>
+
+      <p>
+        {{ producto()
+          ? 'Modifica la información del producto seleccionado.'
+          : 'Completa los datos para agregar un producto nuevo.' }}
+      </p>
+    </div>
+  </div>
+
+  <form
+    [formGroup]="formulario"
+    (ngSubmit)="guardarProducto()"
+    novalidate
+  >
+
+    <div class="campos">
+
+      <!-- Nombre -->
+      <div class="campo">
+        <label for="nombre">Nombre del producto</label>
+
+        <input
+          id="nombre"
+          type="text"
+          formControlName="nombre"
+          placeholder="Ej. Teclado mecánico"
+          autocomplete="off"
+          autocapitalize="sentences"
+        />
+
+        @if (
+          formulario.controls.nombre.touched &&
+          formulario.controls.nombre.invalid
+        ) {
+          <small>
+            El nombre es obligatorio y no puede contener solamente espacios.
+          </small>
+        }
+      </div>
+
+      <!-- Categoría -->
+      <div class="campo">
+        <label for="categoria">Categoría</label>
+
+        <input
+          id="categoria"
+          type="text"
+          formControlName="categoria"
+          placeholder="Ej. Accesorios"
+          autocomplete="off"
+          autocapitalize="sentences"
+        />
+
+        @if (
+          formulario.controls.categoria.touched &&
+          formulario.controls.categoria.invalid
+        ) {
+          <small>
+            La categoría es obligatoria.
+          </small>
+        }
+      </div>
+
+      <!-- Descripción -->
+      <div class="campo completo">
+        <label for="descripcion">Descripción</label>
+
+        <textarea
+          id="descripcion"
+          rows="4"
+          formControlName="descripcion"
+          placeholder="Describe las características del producto..."
+          autocapitalize="sentences"
+        ></textarea>
+
+        @if (
+          formulario.controls.descripcion.touched &&
+          formulario.controls.descripcion.invalid
+        ) {
+          <small>
+            La descripción es obligatoria y no puede contener solamente espacios.
+          </small>
+        }
+      </div>
+
+      <!-- Precio -->
+      <div class="campo">
+        <label for="precio">Precio (MXN)</label>
+
+        <input
+          id="precio"
+          type="number"
+          min="0.01"
+          step="0.01"
+          formControlName="precio"
+          placeholder="Ej. 850"
+        />
+
+        @if (
+          formulario.controls.precio.touched &&
+          formulario.controls.precio.invalid
+        ) {
+          <small>
+            El precio debe ser mayor a cero.
+          </small>
+        }
+      </div>
+
+      <!-- Disponibilidad -->
+      <div class="campo">
+        <label for="disponible">Disponibilidad</label>
+
+        <select id="disponible" formControlName="disponible">
+          <option [ngValue]="true">Disponible</option>
+          <option [ngValue]="false">Agotado</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="acciones">
+
+      <button
+        type="button"
+        class="secundario"
+        (click)="cancelarFormulario()"
+      >
+        Cancelar
+      </button>
+
+      <button
+        type="submit"
+        class="principal"
+      >
+        {{ producto() ? 'Guardar cambios' : 'Registrar producto' }}
+      </button>
+
+    </div>
+
+  </form>
+</section>

@@ -1,73 +1,81 @@
 
-<section class="contenedor">
-  <h1>Catálogo de productos</h1>
+<section class="dashboard" id="inicio">
 
-  @if (cargando) {
-    <p role="status">Cargando productos...</p>
-  } @else if (error) {
-    <p role="alert">{{ error }}</p>
-
-    <button type="button" (click)="cargarProductos()">
-      Intentar nuevamente
-    </button>
-  } @else if (productos.length === 0) {
-    <p>No hay productos disponibles.</p>
-  } @else {
-    <div class="lista-productos">
-      @for (producto of productos; track producto.id) {
-        <app-product-card
-          [producto]="producto"
-          (verDetalle)="verDetalle($event)"
-        />
-      }
+  <header class="titulo-seccion">
+    <div>
+      <span class="subtitulo">ADMINISTRACIÓN</span>
+      <h1>Productos</h1>
+      <p>Gestiona y consulta el inventario de tu catálogo.</p>
     </div>
-  }
 
-  <h2>Registrar producto</h2>
-
-  <form [formGroup]="formulario" (ngSubmit)="agregarProducto()">
-    <label for="nombre">Nombre:</label>
-    <input id="nombre" type="text" formControlName="nombre">
-
-    @if (formulario.controls.nombre.touched &&
-         formulario.controls.nombre.invalid) {
-      <p class="error">El nombre es obligatorio.</p>
-    }
-
-    <label for="descripcion">Descripción:</label>
-    <textarea id="descripcion" formControlName="descripcion"></textarea>
-
-    @if (formulario.controls.descripcion.touched &&
-         formulario.controls.descripcion.invalid) {
-      <p class="error">La descripción es obligatoria.</p>
-    }
-
-    <label for="precio">Precio:</label>
-    <input id="precio" type="number" min="0.01" formControlName="precio">
-
-    @if (formulario.controls.precio.touched &&
-         formulario.controls.precio.invalid) {
-      <p class="error">Ingresa un precio mayor que cero.</p>
-    }
-
-    <label for="categoria">Categoría:</label>
-    <input id="categoria" type="text" formControlName="categoria">
-
-    @if (formulario.controls.categoria.touched &&
-         formulario.controls.categoria.invalid) {
-      <p class="error">La categoría es obligatoria.</p>
-    }
-
-    <label class="disponibilidad">
-      <input type="checkbox" formControlName="disponible">
-      Producto disponible
-    </label>
-
-    <button type="submit">Registrar producto</button>
-  </form>
+    <button
+      type="button"
+      class="boton-principal"
+      (click)="abrirNuevoProducto()"
+    >
+      + Agregar producto
+    </button>
+  </header>
 
   @if (mensaje) {
-    <p role="status">{{ mensaje }}</p>
+    <div class="mensaje">{{ mensaje }}</div>
   }
-</section>
 
+  @if (mostrarFormulario) {
+    <section class="formulario-seccion" id="formulario-producto">
+      <app-product-form
+        [producto]="productoEnEdicion"
+        (guardar)="guardarProducto($event)"
+        (cancelar)="cerrarFormulario()"
+      />
+    </section>
+  }
+
+  <section class="bloque" id="estadisticas">
+    <div class="encabezado-bloque">
+      <div>
+        <h2>Resumen del inventario</h2>
+        <p>Indicadores generales de tus productos.</p>
+      </div>
+    </div>
+
+    <app-statistics [productos]="productos" />
+  </section>
+
+  <section class="bloque" id="productos">
+    <div class="encabezado-bloque">
+      <div>
+        <h2>Catálogo de productos</h2>
+        <p>Busca, filtra y organiza tus productos.</p>
+      </div>
+
+      <span class="contador">
+        {{ productosFiltrados.length }} resultados
+      </span>
+    </div>
+
+    <app-product-search
+      [categorias]="categorias"
+      (filtrosChange)="actualizarFiltros($event)"
+    />
+
+    @if (productosFiltrados.length > 0) {
+      <div class="productos-grid">
+        @for (producto of productosFiltrados; track producto.id) {
+          <app-product-card
+            [producto]="producto"
+            (verDetalle)="verDetalle($event)"
+            (editar)="abrirEdicion($event)"
+            (eliminar)="eliminarProducto($event)"
+          />
+        }
+      </div>
+    } @else {
+      <div class="sin-resultados">
+        <h3>No se encontraron productos</h3>
+        <p>Prueba cambiando los filtros o el término de búsqueda.</p>
+      </div>
+    }
+  </section>
+
+</section>

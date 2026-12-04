@@ -1,0 +1,225 @@
+<section class="dashboard-estadisticas">
+
+  <!-- INDICADORES PRINCIPALES -->
+  <section class="estadisticas">
+
+    <article class="estadistica-card">
+      <div class="icono">▦</div>
+      <div>
+        <p>Total de productos</p>
+        <h2>{{ totalProductos() }}</h2>
+        <span>Productos registrados</span>
+      </div>
+    </article>
+
+    <article class="estadistica-card">
+      <div class="icono">✓</div>
+      <div>
+        <p>Disponibles</p>
+        <h2>{{ disponibles() }}</h2>
+        <span>{{ porcentajeDisponibles() | number:'1.0-1' }}% del catálogo</span>
+      </div>
+    </article>
+
+    <article class="estadistica-card">
+      <div class="icono">!</div>
+      <div>
+        <p>Agotados</p>
+        <h2>{{ agotados() }}</h2>
+        <span>{{ porcentajeAgotados() | number:'1.0-1' }}% del catálogo</span>
+      </div>
+    </article>
+
+    <article class="estadistica-card">
+      <div class="icono">$</div>
+      <div>
+        <p>Precio promedio</p>
+        <h2>{{ valorPromedio() | currency:'MXN':'symbol':'1.2-2' }}</h2>
+        <span>Promedio del catálogo</span>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- GRAFICAS -->
+  <section class="graficas-estadisticas">
+
+    <!-- DISPONIBILIDAD -->
+    <article class="panel-estadistica">
+      <div class="panel-encabezado">
+        <div>
+          <h3>Disponibilidad del inventario</h3>
+          <p>Distribución de los productos</p>
+        </div>
+      </div>
+
+      <div class="grafica-disponibilidad">
+
+        @if (totalProductos() > 0) {
+          <div
+            class="grafica-circular"
+            [style.background]="
+              'conic-gradient(#222222 0% ' +
+              porcentajeDisponibles() +
+              '%, #cccccc ' +
+              porcentajeDisponibles() +
+              '% 100%)'
+            "
+          >
+            <div class="grafica-centro">
+              <strong>{{ totalProductos() }}</strong>
+              <span>Productos</span>
+            </div>
+          </div>
+        } @else {
+          <div class="grafica-vacia">
+            <span>Sin datos disponibles</span>
+          </div>
+        }
+
+        <div class="leyenda-grafica">
+          <div>
+            <span class="punto disponible"></span>
+            <span>Disponibles</span>
+            <strong>{{ disponibles() }}</strong>
+          </div>
+
+          <div>
+            <span class="punto agotado"></span>
+            <span>Agotados</span>
+            <strong>{{ agotados() }}</strong>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- PRODUCTOS POR CATEGORIA -->
+    <article class="panel-estadistica">
+      <div class="panel-encabezado">
+        <div>
+          <h3>Productos por categoría</h3>
+          <p>Distribución según su categoría</p>
+        </div>
+      </div>
+
+      <div class="grafica-categorias">
+
+        @if (productosPorCategoria().length > 0) {
+
+          @for (categoria of productosPorCategoria(); track categoria.nombre) {
+            <div class="categoria-item">
+
+              <div class="categoria-informacion">
+                <span>{{ categoria.nombre }}</span>
+                <strong>{{ categoria.cantidad }}</strong>
+              </div>
+
+              <div class="barra-fondo">
+                <div
+                  class="barra-progreso"
+                  [style.width.%]="categoria.porcentaje"
+                ></div>
+              </div>
+
+              <span class="categoria-porcentaje">
+                {{ categoria.porcentaje | number:'1.0-1' }}%
+              </span>
+
+            </div>
+          }
+
+        } @else {
+          <p class="mensaje-vacio">
+            No hay categorías para mostrar.
+          </p>
+        }
+
+      </div>
+    </article>
+
+  </section>
+
+  <!-- RESUMEN DE PRECIOS -->
+  <section class="resumen-precios">
+
+    <div>
+      <span>Precio más bajo</span>
+      <strong>{{ precioMinimo() | currency:'MXN':'symbol':'1.2-2' }}</strong>
+    </div>
+
+    <div>
+      <span>Precio más alto</span>
+      <strong>{{ precioMaximo() | currency:'MXN':'symbol':'1.2-2' }}</strong>
+    </div>
+
+  </section>
+
+  <!-- TABLA DE INVENTARIO -->
+  <section class="panel-inventario">
+
+    <div class="inventario-encabezado">
+      <div>
+        <h3>Inventario de productos</h3>
+        <p>Resumen de los productos registrados en el catálogo</p>
+      </div>
+
+      <span class="contador-productos">
+        {{ totalProductos() }} productos
+      </span>
+    </div>
+
+    <div class="tabla-contenedor">
+
+      <table class="tabla-inventario">
+
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Disponibilidad</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (producto of productos(); track producto.id) {
+            <tr>
+              <td class="nombre-producto">
+                {{ producto.nombre }}
+              </td>
+
+              <td>{{ producto.categoria }}</td>
+
+              <td>
+                {{ producto.precio | currency:'MXN':'symbol':'1.2-2' }}
+              </td>
+
+              <td>
+                <span
+                  class="estado-producto"
+                  [class.estado-disponible]="producto.disponible"
+                  [class.estado-agotado]="!producto.disponible"
+                >
+                  {{ producto.disponible ? 'Disponible' : 'Agotado' }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="mensaje-vacio">
+                No hay productos registrados.
+              </td>
+            </tr>
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+</section>

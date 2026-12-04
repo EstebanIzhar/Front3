@@ -1,0 +1,382 @@
+/* CONTENEDOR PRINCIPAL */
+.dashboard-estadisticas {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* TARJETAS PRINCIPALES */
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.estadistica-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  transition: box-shadow 0.2s;
+}
+
+.estadistica-card:hover {
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+}
+
+.icono {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #eeeeee;
+  color: #222222;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.estadistica-card p {
+  margin: 0 0 8px;
+  color: #666666;
+  font-size: 13px;
+}
+
+.estadistica-card h2 {
+  margin: 0 0 5px;
+  color: #222222;
+  font-size: 24px;
+}
+
+.estadistica-card span {
+  color: #888888;
+  font-size: 11px;
+}
+
+/* PANELES DE GRAFICAS */
+.graficas-estadisticas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.panel-estadistica {
+  min-width: 0;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 13px;
+}
+
+.panel-encabezado {
+  margin-bottom: 25px;
+}
+
+.panel-encabezado h3,
+.inventario-encabezado h3 {
+  margin: 0 0 7px;
+  color: #222222;
+  font-size: 17px;
+}
+
+.panel-encabezado p,
+.inventario-encabezado p {
+  margin: 0;
+  color: #888888;
+  font-size: 12px;
+}
+
+/* GRAFICA CIRCULAR */
+.grafica-disponibilidad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  padding: 5px 0;
+}
+
+.grafica-circular {
+  width: 190px;
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  position: relative;
+}
+
+.grafica-circular::before {
+  content: '';
+  position: absolute;
+  width: 125px;
+  height: 125px;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.grafica-centro {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.grafica-centro strong {
+  color: #222222;
+  font-size: 30px;
+}
+
+.grafica-centro span {
+  color: #888888;
+  font-size: 12px;
+}
+
+.grafica-vacia {
+  width: 190px;
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eeeeee;
+  border-radius: 50%;
+  color: #777777;
+  font-size: 13px;
+}
+
+/* LEYENDA */
+.leyenda-grafica {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  width: 100%;
+}
+
+.leyenda-grafica div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #666666;
+  font-size: 12px;
+}
+
+.leyenda-grafica strong {
+  color: #222222;
+  margin-left: 3px;
+}
+
+.punto {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.punto.disponible {
+  background: #333333;
+}
+
+.punto.agotado {
+  background: #bdbdbd;
+}
+
+/* GRAFICA DE CATEGORIAS */
+.grafica-categorias {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.categoria-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 9px 15px;
+}
+
+.categoria-informacion {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #555555;
+  font-size: 13px;
+}
+
+.categoria-informacion strong {
+  color: #222222;
+}
+
+.barra-fondo {
+  grid-column: 1 / -1;
+  height: 9px;
+  overflow: hidden;
+  background: #eeeeee;
+  border-radius: 10px;
+}
+
+.barra-progreso {
+  height: 100%;
+  background: #555555;
+  border-radius: 10px;
+  transition: width 0.3s;
+}
+
+.categoria-porcentaje {
+  color: #888888;
+  font-size: 11px;
+}
+
+/* RESUMEN DE PRECIOS */
+.resumen-precios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.resumen-precios div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  background: #f4f4f4;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+}
+
+.resumen-precios span {
+  color: #666666;
+  font-size: 13px;
+}
+
+.resumen-precios strong {
+  color: #222222;
+  font-size: 17px;
+}
+
+/* TABLA DE INVENTARIO */
+.panel-inventario {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 13px;
+}
+
+.inventario-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 23px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.contador-productos {
+  padding: 7px 12px;
+  background: #eeeeee;
+  border-radius: 7px;
+  color: #555555;
+  font-size: 12px;
+}
+
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabla-inventario {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabla-inventario th {
+  padding: 15px 20px;
+  background: #f5f5f5;
+  color: #666666;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tabla-inventario td {
+  padding: 17px 20px;
+  border-top: 1px solid #eeeeee;
+  color: #555555;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.tabla-inventario tbody tr:hover {
+  background: #fafafa;
+}
+
+.tabla-inventario .nombre-producto {
+  color: #222222;
+  font-weight: 600;
+}
+
+/* ESTADOS */
+.estado-producto {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.estado-disponible {
+  background: #f1f1f1;
+  color: #333333;
+}
+
+.estado-agotado {
+  background: #e5e5e5;
+  color: #777777;
+}
+
+/* MENSAJES */
+.mensaje-vacio {
+  padding: 25px !important;
+  color: #888888 !important;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .estadisticas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .graficas-estadisticas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .estadisticas {
+    grid-template-columns: 1fr;
+  }
+
+  .resumen-precios {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-estadistica {
+    padding: 18px;
+  }
+
+  .inventario-encabezado {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .estadistica-card {
+    padding: 18px;
+  }
+}

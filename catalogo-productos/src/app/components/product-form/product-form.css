@@ -1,0 +1,133 @@
+
+.formulario-producto {
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+}
+
+.formulario-titulo {
+  margin-bottom: 24px;
+}
+
+.etiqueta {
+  color: #888888;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.formulario-titulo h2 {
+  margin: 7px 0;
+  color: #222222;
+  font-size: 20px;
+}
+
+.formulario-titulo p {
+  margin: 0;
+  color: #777777;
+  font-size: 13px;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo.completo {
+  grid-column: 1 / -1;
+}
+
+.campo label {
+  color: #444444;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #dddddd;
+  border-radius: 7px;
+  background: #fafafa;
+  color: #222222;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus {
+  outline: none;
+  border-color: #555555;
+  background: #ffffff;
+}
+
+.campo small {
+  color: #555555;
+  font-size: 11px;
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.acciones button {
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.principal {
+  border: 1px solid #222222;
+  background: #222222;
+  color: #ffffff;
+}
+
+.principal:hover {
+  background: #444444;
+}
+
+.secundario {
+  border: 1px solid #dddddd;
+  background: #ffffff;
+  color: #333333;
+}
+
+.secundario:hover {
+  background: #eeeeee;
+}
+
+@media (max-width: 600px) {
+  .campos {
+    grid-template-columns: 1fr;
+  }
+
+  .campo.completo {
+    grid-column: auto;
+  }
+
+  .acciones {
+    flex-direction: column-reverse;
+  }
+
+  .acciones button {
+    width: 100%;
+  }
+}

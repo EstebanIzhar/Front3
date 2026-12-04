@@ -1,20 +1,43 @@
 
-<article class="producto">
+<article class="producto-card">
+
+  <div class="producto-superior">
+    <span class="categoria">{{ producto().categoria }}</span>
+
+    <span
+      class="estado"
+      [class.disponible]="producto().disponible"
+    >
+      {{ producto().disponible ? 'Disponible' : 'Agotado' }}
+    </span>
+  </div>
+
   <h3>{{ producto().nombre }}</h3>
 
-  <p>{{ producto().descripcion }}</p>
+  <p class="descripcion">{{ producto().descripcion }}</p>
 
-  <p class="precio">
-    {{ producto().precio | currency:'MXN':'symbol':'1.2-2' }}
-  </p>
+  <div class="producto-inferior">
+    <strong>
+      {{ producto().precio | currency:'MXN':'symbol':'1.2-2' }}
+    </strong>
 
-  <p>
-    Estado:
-    {{ producto().disponible ? 'Disponible' : 'Agotado' }}
-  </p>
+    <div class="acciones">
+      <button type="button" (click)="mostrarDetalle()">
+        Ver
+      </button>
 
-  <button type="button" (click)="mostrarDetalle()">
-    Ver detalle
-  </button>
+      <button type="button" (click)="editarProducto()">
+        Editar
+      </button>
+
+      <button
+        type="button"
+        class="eliminar"
+        (click)="eliminarProducto()"
+      >
+        Eliminar
+      </button>
+    </div>
+  </div>
+
 </article>
-

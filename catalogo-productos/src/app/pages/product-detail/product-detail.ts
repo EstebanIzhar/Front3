@@ -10,8 +10,8 @@ import { Producto } from '../../models/producto';
   selector: 'app-product-detail',
   standalone: true,
   imports: [CurrencyPipe, RouterLink],
-  templateUrl: './product-detail.component.html',
-  styleUrl: './product-detail.component.css'
+  templateUrl: './product-detail.html',
+  styleUrl: './product-detail.css'
 })
 export class ProductDetailComponent implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);

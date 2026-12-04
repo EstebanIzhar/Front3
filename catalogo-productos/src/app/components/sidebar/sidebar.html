@@ -1,0 +1,52 @@
+
+<aside class="sidebar">
+  <p class="menu-titulo">GENERAL</p>
+
+  <nav>
+    <button
+      type="button"
+      class="menu-item"
+      [class.activo]="opcionActiva === 'inicio'"
+      (click)="seleccionarOpcion('inicio')"
+    >
+      <span class="icono">▦</span>
+      Dashboard
+    </button>
+
+    <button
+      type="button"
+      class="menu-item"
+      [class.activo]="opcionActiva === 'productos'"
+      (click)="seleccionarOpcion('productos')"
+    >
+      <span class="icono">▤</span>
+      Productos
+    </button>
+
+    <button
+      type="button"
+      class="menu-item"
+      [class.activo]="opcionActiva === 'registro'"
+      (click)="seleccionarOpcion('registro')"
+    >
+      <span class="icono">＋</span>
+      Registrar producto
+    </button>
+
+    <button
+      type="button"
+      class="menu-item"
+      [class.activo]="opcionActiva === 'estadisticas'"
+      (click)="seleccionarOpcion('estadisticas')"
+    >
+      <span class="icono">▥</span>
+      Estadísticas
+    </button>
+  </nav>
+
+  <div class="sidebar-inferior">
+    <p>ADMINISTRACIÓN</p>
+    <span>Catálogo de productos</span>
+    <small>Versión académica 1.0</small>
+  </div>
+</aside>

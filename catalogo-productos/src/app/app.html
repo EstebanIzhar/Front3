@@ -1,14 +1,10 @@
 
-<header class="encabezado">
-  <h1>Mi tienda</h1>
-  <p>Catálogo de productos</p>
-</header>
+<app-header />
 
-<main>
-  <router-outlet />
-</main>
+<div class="estructura">
+  <app-sidebar />
 
-<footer class="pie">
-  <p>Proyecto académico desarrollado con Angular.</p>
-</footer>
-
+  <main class="contenido">
+    <router-outlet />
+  </main>
+</div>
