@@ -1,0 +1,29 @@
+
+<section class="detalle">
+
+  <h1>Detalle del personaje</h1>
+
+  @if (cargando()) {
+    <p>Cargando información...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else if (personaje(); as p) {
+
+    <img [src]="p.image" [alt]="p.name">
+
+    <h2>{{ p.name }}</h2>
+
+    <p><strong>ID:</strong> {{ p.id }}</p>
+    <p><strong>Estado:</strong> {{ p.status }}</p>
+    <p><strong>Especie:</strong> {{ p.species }}</p>
+    <p><strong>Tipo:</strong> {{ p.type || 'Desconocido' }}</p>
+    <p><strong>Género:</strong> {{ p.gender }}</p>
+    <p><strong>Origen:</strong> {{ p.origin.name }}</p>
+    <p><strong>Ubicación:</strong> {{ p.location.name }}</p>
+    <p><strong>Episodios:</strong> {{ p.episode.length }}</p>
+
+  }
+
+  <button (click)="volver()">Volver</button>
+
+</section>

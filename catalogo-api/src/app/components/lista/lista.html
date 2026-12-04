@@ -1,21 +1,54 @@
+
 <section class="contenedor">
 
   <h1>Catálogo de personajes</h1>
 
   @if (cargando()) {
+
     <p class="mensaje">Cargando...</p>
+
   } @else if (error()) {
+
     <p class="error">{{ error() }}</p>
+
   } @else {
+
     <div class="personajes">
 
       @for (p of personajes(); track p.id) {
+
         <app-tarjeta [personaje]="p" />
+
       } @empty {
+
         <p class="mensaje">No hay resultados.</p>
+
       }
 
     </div>
+
+    <div class="paginacion">
+
+      <button
+        (click)="cambiarPagina(paginaActual() - 1)"
+        [disabled]="paginaActual() === 1"
+      >
+        Anterior
+      </button>
+
+      <span>
+        Página {{ paginaActual() }} de {{ totalPaginas() }}
+      </span>
+
+      <button
+        (click)="cambiarPagina(paginaActual() + 1)"
+        [disabled]="paginaActual() === totalPaginas()"
+      >
+        Siguiente
+      </button>
+
+    </div>
+
   }
 
 </section>

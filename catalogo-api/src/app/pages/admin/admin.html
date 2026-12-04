@@ -1,0 +1,18 @@
+
+<section class="admin">
+
+  <h1>Panel de administración</h1>
+
+  <p>Bienvenido al panel administrativo.</p>
+
+  <label>Escribe información:</label>
+
+  <textarea
+    rows="6"
+    placeholder="Escribe aquí..."
+    (input)="contenido = $any($event.target).value; detectarCambios()"
+  ></textarea>
+
+  <button (click)="guardar()">Guardar cambios</button>
+
+</section>

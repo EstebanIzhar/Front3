@@ -1,18 +1,20 @@
+
 .contenedor {
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 30px 20px;
+  padding: 20px;
 }
 
-h1 {
+.contenedor h1 {
   text-align: center;
-  margin-bottom: 30px;
   color: #222;
+  margin-bottom: 25px;
 }
 
 .personajes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 230px));
+  justify-content: center;
   gap: 20px;
 }
 
@@ -23,6 +25,26 @@ h1 {
 
 .error {
   text-align: center;
-  color: #b00020;
-  font-weight: bold;
+  color: #555;
+}
+
+.paginacion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.paginacion button {
+  padding: 10px 15px;
+  background: #333;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.paginacion button:disabled {
+  background: #999;
+  cursor: not-allowed;
 }

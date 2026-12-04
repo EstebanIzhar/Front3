@@ -1,24 +1,34 @@
-<article class="tarjeta">
 
-  <img
-    [src]="personaje().image"
-    [alt]="personaje().name"
-  >
+<a
+  class="enlace-tarjeta"
+  [routerLink]="['/catalogo', personaje().id]"
+>
 
-  <div class="contenido">
+  <article class="tarjeta">
 
-    <h2>{{ personaje().name }}</h2>
+    <img
+      [src]="personaje().image"
+      [alt]="personaje().name"
+    >
 
-    <p>
-      <strong>Especie:</strong>
-      {{ personaje().species }}
-    </p>
+    <div class="contenido">
 
-    <p>
-      <strong>Estado:</strong>
-      {{ personaje().status }}
-    </p>
+      <h2>{{ personaje().name }}</h2>
 
-  </div>
+      <p>
+        <strong>Especie:</strong>
+        {{ personaje().species }}
+      </p>
 
-</article>
+      <p>
+        <strong>Estado:</strong>
+        {{ personaje().status }}
+      </p>
+
+      <span class="ver-detalle">Ver detalle →</span>
+
+    </div>
+
+  </article>
+
+</a>

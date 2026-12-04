@@ -1,0 +1,22 @@
+
+<section class="login">
+
+  <h1>Iniciar sesión</h1>
+
+  <form (submit)="$event.preventDefault(); iniciar(usuario.value, password.value)">
+
+    <label>Usuario</label>
+    <input #usuario type="text" placeholder="Usuario" required>
+
+    <label>Contraseña</label>
+    <input #password type="password" placeholder="Contraseña" required>
+
+    <button type="submit">Ingresar</button>
+
+  </form>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+</section>

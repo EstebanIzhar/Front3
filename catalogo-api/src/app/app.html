@@ -1,1 +1,40 @@
-<app-lista />
+
+<header>
+  <nav>
+
+    <a
+      routerLink="/inicio"
+      routerLinkActive="activo"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Inicio
+    </a>
+
+    <a routerLink="/catalogo" routerLinkActive="activo">
+      Catálogo
+    </a>
+
+    <a routerLink="/admin" routerLinkActive="activo">
+      Admin
+    </a>
+
+    @if (auth.isLoggedIn()) {
+
+      <button (click)="cerrarSesion()">
+        Cerrar sesión
+      </button>
+
+    } @else {
+
+      <a routerLink="/login" routerLinkActive="activo">
+        Iniciar sesión
+      </a>
+
+    }
+
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>

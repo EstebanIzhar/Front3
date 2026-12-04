@@ -1,4 +1,7 @@
+
 .tarjeta {
+  width: 100%;
+  max-width: 230px;
   border: 1px solid #ccc;
   border-radius: 8px;
   overflow: hidden;
@@ -8,20 +11,44 @@
 
 .tarjeta img {
   width: 100%;
+  height: 180px;
   display: block;
   object-fit: cover;
 }
 
 .contenido {
-  padding: 15px;
+  padding: 12px;
 }
 
 .contenido h2 {
   margin-top: 0;
+  margin-bottom: 10px;
   color: #222;
+  font-size: 18px;
 }
 
 .contenido p {
   color: #555;
   margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.enlace-tarjeta {
+  display: block;
+  width: 100%;
+  max-width: 230px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.enlace-tarjeta:hover .tarjeta {
+  border-color: #555;
+}
+
+.ver-detalle {
+  display: inline-block;
+  margin-top: 8px;
+  color: #333;
+  font-size: 13px;
+  font-weight: bold;
 }
